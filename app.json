@@ -1,0 +1,86 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1144711,
+    "appName": "Grand Planetarium",
+    "appType": "watchface",
+    "version": {
+      "code": 2,
+      "name": "2.0.0"
+    },
+    "icon": "icon.png",
+    "vender": "Custom Watchfaces",
+    "description": "Esfera planetaria excéntrica con los 8 planetas en tiempo real, Sol giratorio, multiidioma y complicaciones personalizables."
+  },
+  "permissions": [
+    "data:user.hd.heart_rate",
+    "data:user.hd.step",
+    "data:user.hd.calorie",
+    "data:user.hd.distance",
+    "data:user.hd.pai",
+    "data:user.hd.stand",
+    "data:user.hd.stress",
+    "data:user.hd.spo2",
+    "data:user.hd.sleep",
+    "data:user.hd.fat_burning",
+    "data:user.hd.body_temp",
+    "device:os.barometer"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "4.0.0",
+      "target": "4.2.0",
+      "minVersion": "4.0.0"
+    }
+  },
+  "targets": {
+    "amazfit-active-max": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 1,
+          "lockscreen": 1,
+          "hightCost": 0
+        }
+      },
+      "platforms": [
+        {
+          "st": "r",
+          "dw": 480
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": {
+    "es-ES": {
+      "appName": "Gran Planetario"
+    },
+    "en-US": {
+      "appName": "Grand Planetarium"
+    },
+    "fr-FR": {
+      "appName": "Grand Planétarium"
+    },
+    "de-DE": {
+      "appName": "Großes Planetarium"
+    },
+    "it-IT": {
+      "appName": "Grande Planetario"
+    },
+    "pt-PT": {
+      "appName": "Grande Planetário"
+    },
+    "pt-BR": {
+      "appName": "Grande Planetário"
+    },
+    "nl-NL": {
+      "appName": "Groot Planetarium"
+    },
+    "ca-ES": {
+      "appName": "Gran Planetari"
+    }
+  },
+  "defaultLanguage": "es-ES"
+}

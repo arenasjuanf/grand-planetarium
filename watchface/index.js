@@ -15,14 +15,14 @@ const LVL_BOTH = show_level.ONLY_NORMAL | show_level.ONAL_AOD
 
 // ─── Constantes astronómicas J2000 (sincronizadas con las 8 órbitas de bg_dial.png) ──
 const PLANETS = [
-  { key: 'mercury', days: 88,   years: null, img: 'planets/mercury.png', imgW: 16, imgH: 16, vis: 7,  a: 37,  eVis: 0.14,  L0: 252.25, n: 4.09233445, e: 0.2056, w: 77.46  },
-  { key: 'venus',   days: 225,  years: null, img: 'planets/venus.png',   imgW: 20, imgH: 20, vis: 9,  a: 53,  eVis: 0.02,  L0: 181.98, n: 1.60213034, e: 0.0068, w: 131.53 },
-  { key: 'earth',   days: 365,  years: null, img: 'planets/earth.png',   imgW: 26, imgH: 26, vis: 11, a: 70,  eVis: 0.03,  L0: 100.46, n: 0.98560911, e: 0.0167, w: 102.94 },
-  { key: 'mars',    days: 687,  years: null, img: 'planets/mars.png',    imgW: 18, imgH: 18, vis: 8,  a: 88,  eVis: 0.08,  L0: 355.45, n: 0.52403295, e: 0.0934, w: 336.04 },
-  { key: 'jupiter', days: null, years: 11.9, img: 'planets/jupiter.png', imgW: 36, imgH: 36, vis: 15, a: 109, eVis: 0.04,  L0: 34.40,  n: 0.08309121, e: 0.0489, w: 14.75  },
-  { key: 'saturn',  days: null, years: 29.5, img: 'planets/saturn.png',  imgW: 60, imgH: 36, vis: 13, a: 131, eVis: 0.045, L0: 49.94,  n: 0.03345965, e: 0.0565, w: 92.43  },
-  { key: 'uranus',  days: null, years: 84,   img: 'planets/uranus.png',  imgW: 24, imgH: 24, vis: 11, a: 152, eVis: 0.035, L0: 313.23, n: 0.01172834, e: 0.0457, w: 170.96 },
-  { key: 'neptune', days: null, years: 165,  img: 'planets/neptune.png', imgW: 24, imgH: 24, vis: 11, a: 170, eVis: 0.015, L0: 304.88, n: 0.00598103, e: 0.0113, w: 44.97  }
+  { key: 'mercury', days: 88,   years: null, img: 'planets/mercury.png', imgW: 16, imgH: 16, vis: 7,  aodR: 3, aodCol: 0x9c9288, a: 37,  eVis: 0.14,  L0: 252.25, n: 4.09233445, e: 0.2056, w: 77.46  },
+  { key: 'venus',   days: 225,  years: null, img: 'planets/venus.png',   imgW: 20, imgH: 20, vis: 9,  aodR: 4, aodCol: 0xbea880, a: 53,  eVis: 0.02,  L0: 181.98, n: 1.60213034, e: 0.0068, w: 131.53 },
+  { key: 'earth',   days: 365,  years: null, img: 'planets/earth.png',   imgW: 26, imgH: 26, vis: 11, aodR: 4, aodCol: 0x4c8ed0, a: 70,  eVis: 0.03,  L0: 100.46, n: 0.98560911, e: 0.0167, w: 102.94 },
+  { key: 'mars',    days: 687,  years: null, img: 'planets/mars.png',    imgW: 18, imgH: 18, vis: 8,  aodR: 3, aodCol: 0xb65838, a: 88,  eVis: 0.08,  L0: 355.45, n: 0.52403295, e: 0.0934, w: 336.04 },
+  { key: 'jupiter', days: null, years: 11.9, img: 'planets/jupiter.png', imgW: 36, imgH: 36, vis: 15, aodR: 5, aodCol: 0xb89470, a: 109, eVis: 0.04,  L0: 34.40,  n: 0.08309121, e: 0.0489, w: 14.75  },
+  { key: 'saturn',  days: null, years: 29.5, img: 'planets/saturn.png',  imgW: 60, imgH: 36, vis: 13, aodR: 5, aodCol: 0xc2aa7c, a: 131, eVis: 0.045, L0: 49.94,  n: 0.03345965, e: 0.0565, w: 92.43  },
+  { key: 'uranus',  days: null, years: 84,   img: 'planets/uranus.png',  imgW: 24, imgH: 24, vis: 11, aodR: 4, aodCol: 0x60b0be, a: 152, eVis: 0.035, L0: 313.23, n: 0.01172834, e: 0.0457, w: 170.96 },
+  { key: 'neptune', days: null, years: 165,  img: 'planets/neptune.png', imgW: 24, imgH: 24, vis: 11, aodR: 4, aodCol: 0x446ece, a: 170, eVis: 0.015, L0: 304.88, n: 0.00598103, e: 0.0113, w: 44.97  }
 ]
 
 // ─── Internacionalización (adaptación automática al idioma del móvil/reloj) ──
@@ -263,12 +263,15 @@ WatchFace({
     sensors: {},
     slots: [],
     planetWidgets: [],
+    aodPlanetWidgets: [],
     nameWidgets: [],
     periodWidgets: [],
     moonWidget: null,
     annualPointer: null,
     wTime: null,
     wDate: null,
+    wTimeAod: null,
+    wDateAod: null,
     lastPlanetKey: -1,
     lastAnnualDay: -1
   },
@@ -317,11 +320,12 @@ WatchFace({
     })
   },
 
-  // ── 1) Fondo + Opción parametrizable para mostrar/ocultar nombres de los planetas ──
+  // ── 1) Fondo AOD astronómico propio + Fondo editable (mostrar/ocultar nombres) ──
   drawBackgroundAndEditBg() {
-    createWidget(widget.FILL_RECT, {
+    // Esfera AOD minimalista de bajo consumo AMOLED (órbitas excéntricas tenues + índices horarios sobre negro puro)
+    createWidget(widget.IMG, {
       x: 0, y: 0, w: SCREEN, h: SCREEN,
-      color: 0x000000,
+      src: 'bg_aod.png',
       show_level: LVL_AOD
     })
 
@@ -383,6 +387,24 @@ WatchFace({
       })
     )
 
+    // Marcadores planetarios tenues en tiempo real para el modo AOD (bajo consumo AMOLED)
+    this.state.aodPlanetWidgets = PLANETS.map((p) => {
+      if (p.key === 'saturn') {
+        return createWidget(widget.IMG, {
+          x: CX - 13, y: CY - 7, w: 26, h: 14,
+          src: 'planets/saturn_aod.png',
+          show_level: LVL_AOD
+        })
+      }
+      return createWidget(widget.CIRCLE, {
+        center_x: CX,
+        center_y: CY,
+        radius: p.aodR,
+        color: p.aodCol,
+        show_level: LVL_AOD
+      })
+    })
+
     this.state.moonWidget = createWidget(widget.IMG, {
       x: CX - 4, y: CY - 4, w: 9, h: 9,
       src: 'planets/moon.png',
@@ -416,7 +438,7 @@ WatchFace({
     })
   },
 
-  // ── 5) Hora y fecha digital superior ──
+  // ── 5) Hora y fecha digital superior (brillante en Normal, atenuada en AOD) ──
   drawTopClock() {
     this.state.wTime = createWidget(widget.TEXT, {
       x: 168, y: 78, w: 144, h: 36,
@@ -426,7 +448,7 @@ WatchFace({
       align_h: align.CENTER_H,
       align_v: align.CENTER_V,
       text_style: text_style.NONE,
-      show_level: LVL_BOTH
+      show_level: LVL_NORMAL
     })
     this.state.wDate = createWidget(widget.TEXT, {
       x: 168, y: 113, w: 144, h: 18,
@@ -436,7 +458,27 @@ WatchFace({
       align_h: align.CENTER_H,
       align_v: align.CENTER_V,
       text_style: text_style.NONE,
-      show_level: LVL_BOTH
+      show_level: LVL_NORMAL
+    })
+    this.state.wTimeAod = createWidget(widget.TEXT, {
+      x: 168, y: 78, w: 144, h: 36,
+      text: '00:00',
+      color: 0xa8c0e4,
+      text_size: 31,
+      align_h: align.CENTER_H,
+      align_v: align.CENTER_V,
+      text_style: text_style.NONE,
+      show_level: LVL_AOD
+    })
+    this.state.wDateAod = createWidget(widget.TEXT, {
+      x: 168, y: 113, w: 144, h: 18,
+      text: '',
+      color: 0x7088ac,
+      text_size: 12,
+      align_h: align.CENTER_H,
+      align_v: align.CENTER_V,
+      text_style: text_style.NONE,
+      show_level: LVL_AOD
     })
   },
 
@@ -546,9 +588,9 @@ WatchFace({
     try { if (hr && hr.onLastChange) hr.onLastChange(refreshSlots) } catch (e) {}
   },
 
-  // ── 7) Agujas Breguet + Sol central 12 garras girando como en el reloj original ──
+  // ── 7) Agujas Breguet + Sol central 12 garras (Normal giratorio + AOD calado de bajo consumo) ──
   drawHandsAndRotatingSun() {
-    // Agujas de horas y minutos (Breguet acero azulado)
+    // Modo Normal: agujas Breguet en acero azulado
     createWidget(widget.TIME_POINTER, {
       hour_centerX: CX,
       hour_centerY: CY,
@@ -560,10 +602,10 @@ WatchFace({
       minute_posX: 12,
       minute_posY: 184,
       minute_path: 'hands/minute.png',
-      show_level: LVL_BOTH
+      show_level: LVL_NORMAL
     })
 
-    // Sol esculpido de 12 garras girando suavemente (1 vuelta/min = segundero central como el CVDK real)
+    // Modo Normal: Sol esculpido de 12 garras girando suavemente (1 vuelta/min = segundero central)
     createWidget(widget.TIME_POINTER, {
       second_centerX: CX,
       second_centerY: CY,
@@ -573,10 +615,25 @@ WatchFace({
       show_level: LVL_NORMAL
     })
 
-    // Tapa central discreta en modo AOD
+    // Modo AOD: agujas Breguet caladas atenuadas (sin segundero para máximo ahorro AMOLED)
+    createWidget(widget.TIME_POINTER, {
+      hour_centerX: CX,
+      hour_centerY: CY,
+      hour_posX: 14,
+      hour_posY: 134,
+      hour_path: 'hands/hour_aod.png',
+      minute_centerX: CX,
+      minute_centerY: CY,
+      minute_posX: 12,
+      minute_posY: 184,
+      minute_path: 'hands/minute_aod.png',
+      show_level: LVL_AOD
+    })
+
+    // Modo AOD: Sol minimalista calado dorado estático sobre el pivote central
     createWidget(widget.IMG, {
-      x: CX - 7, y: CY - 7, w: 14, h: 14,
-      src: 'hands/center_cap.png',
+      x: CX - 34, y: CY - 34, w: 68, h: 68,
+      src: 'sun_aod.png',
       show_level: LVL_AOD
     })
   },
@@ -596,8 +653,12 @@ WatchFace({
     const mo = t.getMonth()
     const d = t.getDate()
     const wd = new Date(y, mo - 1, d).getDay()
-    this.state.wTime.setProperty(prop.TEXT, pad2(t.getHours()) + ':' + pad2(t.getMinutes()))
-    this.state.wDate.setProperty(prop.TEXT, loc.week[wd] + ' ' + pad2(d) + ' ' + loc.mon[mo - 1])
+    const timeStr = pad2(t.getHours()) + ':' + pad2(t.getMinutes())
+    const dateStr = loc.week[wd] + ' ' + pad2(d) + ' ' + loc.mon[mo - 1]
+    this.state.wTime.setProperty(prop.TEXT, timeStr)
+    this.state.wDate.setProperty(prop.TEXT, dateStr)
+    this.state.wTimeAod.setProperty(prop.TEXT, timeStr)
+    this.state.wDateAod.setProperty(prop.TEXT, dateStr)
   },
 
   updatePlanets(force) {
@@ -623,6 +684,22 @@ WatchFace({
         w: p.imgW,
         h: p.imgH
       })
+      const aodW = this.state.aodPlanetWidgets[i]
+      if (aodW) {
+        if (p.key === 'saturn') {
+          aodW.setProperty(prop.MORE, {
+            x: Math.round(pos.x - 13),
+            y: Math.round(pos.y - 7),
+            w: 26,
+            h: 14
+          })
+        } else {
+          aodW.setProperty(prop.MORE, {
+            center_x: Math.round(pos.x),
+            center_y: Math.round(pos.y)
+          })
+        }
+      }
       if (this.state.showPlanetNames && this.state.nameWidgets[i]) {
         const lp = calcLabelPos(p, pos)
         this.state.nameWidgets[i].setProperty(prop.MORE, {
